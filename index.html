@@ -1,22 +1,78 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <title>에잇턴(8TURN) 노래 소트</title>
     <style type="text/css">
         @import url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquareRound@1.0/nanumsquare.css');
-        body { font-family: 'NanumSquareRound', sans-serif; background-color: #f0faff; text-align: center; color: #333; }
-        h2 { color: #5dade2; margin-top: 30px; }
-        #mainTable { width: 480px; margin: 30px auto; border-collapse: separate; border-spacing: 12px; }
-        #leftField, #rightField { width: 180px; height: 240px; border: 3px solid #add8e6; border-radius: 15px; cursor: pointer; background-color: #fff; padding: 12px; vertical-align: middle; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        #leftField:hover, #rightField:hover { transform: translateY(-5px); border-color: #5dade2; }
-        .middleField { width: 110px; height: 110px; border: 2px solid #add8e6; border-radius: 15px; cursor: pointer; background-color: #e3f2fd; font-size: 13px; font-weight: 800; color: #5dade2; transition: 0.2s; }
-        .middleField:hover { background-color: #bbdefb; color: #1565c0; }
-        img { width: 100%; height: auto; border-radius: 10px; margin-bottom: 8px; }
-        #battleNumber { margin-bottom: 10px; font-weight: 800; color: #81d4fa; font-size: 1.1em; }
-        .resultTable { width: 380px; margin: 40px auto; border-collapse: collapse; font-size: 15px; background-color: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .resultTable th { background-color: #5dade2; color: #fff; padding: 12px; border: none; }
-        .resultTable td { border-bottom: 1px solid #f0faff; padding: 10px; text-align: center; }
+
+        body { 
+            font-family: 'NanumSquareRound', sans-serif; 
+            background-color: #f0faff; 
+            text-align: center;
+            color: #333;
+            margin: 0;
+            padding: 10px;
+        }
+
+        h2 { color: #5dade2; font-size: 1.5rem; margin-top: 20px; }
+        p { font-size: 0.9rem; }
+
+        /* 모바일에서 표가 화면 밖으로 나가지 않게 조절 */
+        #mainTable {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            border-collapse: separate;
+            border-spacing: 8px;
+        }
+
+        /* 곡 선택 카드: 모바일용 크기 조절 */
+        #leftField, #rightField {
+            width: 40%;
+            height: 180px; /* 높이를 살짝 줄임 */
+            border: 3px solid #add8e6;
+            border-radius: 15px;
+            cursor: pointer;
+            background-color: #fff;
+            padding: 10px;
+            vertical-align: middle;
+            font-size: 0.85rem; /* 글자 크기 조절 */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* 중앙 버튼: 모바일에서 터치하기 쉽게 */
+        .middleField {
+            width: 20%;
+            height: 90px;
+            border: 2px solid #add8e6;
+            border-radius: 12px;
+            cursor: pointer;
+            background-color: #e3f2fd;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #5dade2;
+        }
+
+        img { width: 100%; max-width: 120px; height: auto; border-radius: 8px; margin-bottom: 5px; }
+        
+        #battleNumber { font-weight: 800; color: #81d4fa; margin-bottom: 10px; }
+
+        /* 결과 표 모바일 최적화 */
+        .resultTable {
+            width: 100%;
+            max-width: 350px;
+            margin: 30px auto;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .resultTable th { background-color: #5dade2; color: #fff; padding: 12px; }
+        .resultTable td { border-bottom: 1px solid #f0faff; padding: 10px; }
     </style>
     <script type="text/javascript">
         var namMember = [
@@ -46,6 +102,7 @@
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/087/191/533/87191533_1769421396800_1_600x600.JPG/dims/resize/Q_80,0'> <br>BRUISE(불씨)"
         ];
 
+        // --- 소트 엔진 ---
         var lstMember = [], parent = [], equal = [], rec = [], cmp1, cmp2, head1, head2, nrec, numQuestion, totalSize, finishSize, finishFlag;
 
         function initList(){
@@ -62,7 +119,7 @@
             for (var i=0; i<namMember.length; i++) { rec[i] = 0; equal[i] = -1; }
             nrec = 0; cmp1 = lstMember.length-2; cmp2 = lstMember.length-1;
             head1 = 0; head2 = 0; numQuestion = 1; finishSize = 0; finishFlag = 0;
-            showImage(); // 초기화 후 바로 이미지 표시
+            showImage();
         }
 
         function sortList(flag){
@@ -76,7 +133,7 @@
                 lstMember.pop(); lstMember.pop(); cmp1 -= 2; cmp2 -= 2; head1 = 0; head2 = 0;
                 if (head1==0 && head2==0) { for (var i=0; i<namMember.length; i++) rec[i] = 0; nrec = 0; }
             }
-            if (cmp1<0) { document.getElementById("battleNumber").innerHTML = "Battle No."+(numQuestion-1)+"<br>100% 완료!"; showResult(); finishFlag = 1; } 
+            if (cmp1<0) { document.getElementById("battleNumber").innerHTML = "100% 완료! 🩵"; showResult(); finishFlag = 1; } 
             else { showImage(); }
         }
 
@@ -119,6 +176,6 @@
         <tr><td class="middleField" onClick="if(finishFlag==0)sortList(0);">모르겠다</td></tr>
     </table>
     <div id="resultField"></div>
-    <p style="font-size: 12px; color: #aaa; margin-top: 50px;">@b1uumi</p>
+    <p style="font-size: 10px; color: #aaa; margin-top: 30px;">@b1uumi</p>
 </body>
 </html>
