@@ -4,20 +4,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <title>에잇턴(8TURN) 노래 소트</title>
+
     <style type="text/css">
         @import url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquareRound@1.0/nanumsquare.css');
 
-        body { 
-            font-family: 'NanumSquareRound', sans-serif; 
-            background-color: #f0faff; 
+        body {
+            font-family: 'NanumSquareRound', sans-serif;
+            background-color: #f7f7f7;
             text-align: center;
             color: #333;
             margin: 0;
             padding: 10px;
         }
 
-        h2 { color: #5dade2; font-size: 1.5rem; margin-top: 20px; }
-        p { font-size: 0.9rem; }
+        h2 {
+            color: #6b6b6b;
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 0.9rem;
+        }
 
         /* 모바일에서 표가 화면 밖으로 나가지 않게 조절 */
         #mainTable {
@@ -28,36 +36,47 @@
             border-spacing: 8px;
         }
 
-        /* 곡 선택 카드: 모바일용 크기 조절 */
-        #leftField, #rightField {
+        /* 곡 선택 카드 */
+        #leftField,
+        #rightField {
             width: 40%;
-            height: 180px; /* 높이를 살짝 줄임 */
-            border: 3px solid #add8e6;
+            height: 180px;
+            border: 3px solid #9b9b9b;
             border-radius: 15px;
             cursor: pointer;
             background-color: #fff;
             padding: 10px;
             vertical-align: middle;
-            font-size: 0.85rem; /* 글자 크기 조절 */
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 0.85rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
         }
 
-        /* 중앙 버튼: 모바일에서 터치하기 쉽게 */
+        /* 중앙 선택 버튼 */
         .middleField {
             width: 20%;
             height: 90px;
-            border: 2px solid #add8e6;
+            border: 2px solid #8d8d8d;
             border-radius: 12px;
             cursor: pointer;
-            background-color: #e3f2fd;
+            background-color: #dedede;
             font-size: 0.8rem;
             font-weight: 800;
-            color: #5dade2;
+            color: #2f2f2f;
         }
 
-        img { width: 100%; max-width: 120px; height: auto; border-radius: 8px; margin-bottom: 5px; }
-        
-        #battleNumber { font-weight: 800; color: #81d4fa; margin-bottom: 10px; }
+        img {
+            width: 100%;
+            max-width: 120px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        #battleNumber {
+            font-weight: 800;
+            color: #707070;
+            margin-bottom: 10px;
+        }
 
         /* 결과 표 모바일 최적화 */
         .resultTable {
@@ -69,11 +88,21 @@
             background-color: #fff;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
-        .resultTable th { background-color: #5dade2; color: #fff; padding: 12px; }
-        .resultTable td { border-bottom: 1px solid #f0faff; padding: 10px; }
+
+        .resultTable th {
+            background-color: #6b6b6b;
+            color: #fff;
+            padding: 12px;
+        }
+
+        .resultTable td {
+            border-bottom: 1px solid #ececec;
+            padding: 10px;
+        }
     </style>
+
     <script type="text/javascript">
         var namMember = [
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/476/494/83476494_1675046383809_1_600x600.JPG/dims/resize/Q_80,0'> <br>WE",
@@ -81,101 +110,307 @@
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/476/494/83476494_1675046383809_1_600x600.JPG/dims/resize/Q_80,0'> <br>WONDER",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/476/494/83476494_1675046383809_1_600x600.JPG/dims/resize/Q_80,0'> <br>Say My Name",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/476/494/83476494_1675046383809_1_600x600.JPG/dims/resize/Q_80,0'> <br>Heartache",
+
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/956/008/83956008_1687746467652_1_600x600.JPG/dims/resize/Q_80,0'> <br>WORLD",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/956/008/83956008_1687746467652_1_600x600.JPG/dims/resize/Q_80,0'> <br>EXCEL",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/956/008/83956008_1687746467652_1_600x600.JPG/dims/resize/Q_80,0'> <br>WALK IT OUT",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/956/008/83956008_1687746467652_1_600x600.JPG/dims/resize/Q_80,0'> <br>SKETCH",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/083/956/008/83956008_1687746467652_1_600x600.JPG/dims/resize/Q_80,0'> <br>ING",
+
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/084/191/479/84191479_1692864699787_1_600x600.JPG/dims/resize/Q_80,0'> <br>Watch",
+
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/084/654/321/84654321_1704693765729_1_600x600.JPG/dims/resize/Q_80,0'> <br>THE GAME",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/084/654/321/84654321_1704693765729_1_600x600.JPG/dims/resize/Q_80,0'> <br>RU-PUM PUM",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/084/654/321/84654321_1704693765729_1_600x600.JPG/dims/resize/Q_80,0'> <br>NOM",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/084/654/321/84654321_1704693765729_1_600x600.JPG/dims/resize/Q_80,0'> <br>WE HERE",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/084/654/321/84654321_1704693765729_1_600x600.JPG/dims/resize/Q_80,0'> <br>GLOW",
+
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/085/725/403/85725403_1730275920547_1_600x600.JPG/dims/resize/Q_80,0'> <br>SPEED RUN",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/085/757/760/85757760_1731287751817_1_600x600.JPG/dims/resize/Q_80,0'> <br>You Are My Reason",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/085/809/571/85809571_1733705973511_1_600x600.JPG/dims/resize/Q_80,0'> <br>이럴거면 다음생에",
+
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/086/038/019/86038019_1741048778049_1_600x600.JPG/dims/resize/Q_80,0'> <br>LEGGO",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/086/038/019/86038019_1741048778049_1_600x600.JPG/dims/resize/Q_80,0'> <br>I Want You Now",
+
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/086/626/770/86626770_1755598998139_1_600x600.JPG/dims/resize/Q_80,0'> <br>Electric Heart",
             "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/086/626/770/86626770_1755598998139_1_600x600.JPG/dims/resize/Q_80,0'> <br>Close To Me",
-            "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/087/191/533/87191533_1769421396800_1_600x600.JPG/dims/resize/Q_80,0'> <br>BRUISE(불씨)"
+
+            "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/087/191/533/87191533_1769421396800_1_600x600.JPG/dims/resize/Q_80,0'> <br>BRUISE(불씨)",
+
+            "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/087/906/331/87906331_1784511691048_1_600x600.JPG/dims/resize/Q_80,0'> <br>Stagefright",
+            "<img src='https://image.genie.co.kr/Y/IMAGE/IMG_ALBUM/087/906/331/87906331_1784511691048_1_600x600.JPG/dims/resize/Q_80,0'> <br>8PM"
         ];
 
-        // --- 소트 엔진 ---
-        var lstMember = [], parent = [], equal = [], rec = [], cmp1, cmp2, head1, head2, nrec, numQuestion, totalSize, finishSize, finishFlag;
+        // 소트 엔진
+        var lstMember = [];
+        var parent = [];
+        var equal = [];
+        var rec = [];
 
-        function initList(){
-            var n = 0; lstMember[n] = [];
-            for (var i=0; i<namMember.length; i++) { lstMember[n][i] = i; }
-            parent[n] = -1; totalSize = 0; n++;
-            for (var i=0; i<lstMember.length; i++) {
-                if(lstMember[i].length>=2) {
-                    var mid = Math.ceil(lstMember[i].length/2);
-                    lstMember[n] = lstMember[i].slice(0,mid); totalSize += lstMember[n].length; parent[n] = i; n++;
-                    lstMember[n] = lstMember[i].slice(mid,lstMember[i].length); totalSize += lstMember[n].length; parent[n] = i; n++;
+        var cmp1;
+        var cmp2;
+        var head1;
+        var head2;
+        var nrec;
+        var numQuestion;
+        var totalSize;
+        var finishSize;
+        var finishFlag;
+
+        function shuffleSongs() {
+            for (var i = namMember.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = namMember[i];
+
+                namMember[i] = namMember[j];
+                namMember[j] = temp;
+            }
+        }
+
+        function initList() {
+            // 새로고침할 때마다 곡 등장 순서를 랜덤하게 섞음
+            shuffleSongs();
+
+            var n = 0;
+
+            lstMember[n] = [];
+
+            for (var i = 0; i < namMember.length; i++) {
+                lstMember[n][i] = i;
+            }
+
+            parent[n] = -1;
+            totalSize = 0;
+            n++;
+
+            for (var i = 0; i < lstMember.length; i++) {
+                if (lstMember[i].length >= 2) {
+                    var mid = Math.ceil(lstMember[i].length / 2);
+
+                    lstMember[n] = lstMember[i].slice(0, mid);
+                    totalSize += lstMember[n].length;
+                    parent[n] = i;
+                    n++;
+
+                    lstMember[n] = lstMember[i].slice(
+                        mid,
+                        lstMember[i].length
+                    );
+
+                    totalSize += lstMember[n].length;
+                    parent[n] = i;
+                    n++;
                 }
             }
-            for (var i=0; i<namMember.length; i++) { rec[i] = 0; equal[i] = -1; }
-            nrec = 0; cmp1 = lstMember.length-2; cmp2 = lstMember.length-1;
-            head1 = 0; head2 = 0; numQuestion = 1; finishSize = 0; finishFlag = 0;
+
+            for (var i = 0; i < namMember.length; i++) {
+                rec[i] = 0;
+                equal[i] = -1;
+            }
+
+            nrec = 0;
+            cmp1 = lstMember.length - 2;
+            cmp2 = lstMember.length - 1;
+            head1 = 0;
+            head2 = 0;
+            numQuestion = 1;
+            finishSize = 0;
+            finishFlag = 0;
+
             showImage();
         }
 
-        function sortList(flag){
-            if (flag<0) { saveRec(cmp1, 'head1'); }
-            else if (flag>0) { saveRec(cmp2, 'head2'); }
-            else { saveRec(cmp1, 'head1'); equal[rec[nrec-1]] = lstMember[cmp2][head2]; saveRec(cmp2, 'head2'); }
-            if (head1<lstMember[cmp1].length && head2==lstMember[cmp2].length) { while (head1<lstMember[cmp1].length) saveRec(cmp1, 'head1'); }
-            else if (head1==lstMember[cmp1].length && head2<lstMember[cmp2].length) { while (head2<lstMember[cmp2].length) saveRec(cmp2, 'head2'); }
-            if (head1==lstMember[cmp1].length && head2==lstMember[cmp2].length) {
-                for (var i=0; i<lstMember[cmp1].length+lstMember[cmp2].length; i++) { lstMember[parent[cmp1]][i] = rec[i]; }
-                lstMember.pop(); lstMember.pop(); cmp1 -= 2; cmp2 -= 2; head1 = 0; head2 = 0;
-                if (head1==0 && head2==0) { for (var i=0; i<namMember.length; i++) rec[i] = 0; nrec = 0; }
+        function sortList(flag) {
+            if (flag < 0) {
+                saveRec(cmp1, 'head1');
+            } else if (flag > 0) {
+                saveRec(cmp2, 'head2');
+            } else {
+                saveRec(cmp1, 'head1');
+
+                equal[rec[nrec - 1]] = lstMember[cmp2][head2];
+
+                saveRec(cmp2, 'head2');
             }
-            if (cmp1<0) { document.getElementById("battleNumber").innerHTML = "100% 완료! 🩵"; showResult(); finishFlag = 1; } 
-            else { showImage(); }
+
+            if (
+                head1 < lstMember[cmp1].length &&
+                head2 === lstMember[cmp2].length
+            ) {
+                while (head1 < lstMember[cmp1].length) {
+                    saveRec(cmp1, 'head1');
+                }
+            } else if (
+                head1 === lstMember[cmp1].length &&
+                head2 < lstMember[cmp2].length
+            ) {
+                while (head2 < lstMember[cmp2].length) {
+                    saveRec(cmp2, 'head2');
+                }
+            }
+
+            if (
+                head1 === lstMember[cmp1].length &&
+                head2 === lstMember[cmp2].length
+            ) {
+                for (
+                    var i = 0;
+                    i < lstMember[cmp1].length + lstMember[cmp2].length;
+                    i++
+                ) {
+                    lstMember[parent[cmp1]][i] = rec[i];
+                }
+
+                lstMember.pop();
+                lstMember.pop();
+
+                cmp1 -= 2;
+                cmp2 -= 2;
+                head1 = 0;
+                head2 = 0;
+
+                for (var i = 0; i < namMember.length; i++) {
+                    rec[i] = 0;
+                }
+
+                nrec = 0;
+            }
+
+            if (cmp1 < 0) {
+                document.getElementById("battleNumber").innerHTML =
+                    "100% 완료! 🩶";
+
+                showResult();
+                finishFlag = 1;
+            } else {
+                showImage();
+            }
         }
 
         function saveRec(target, headName) {
-            rec[nrec] = lstMember[target][window[headName]]; window[headName]++; nrec++; finishSize++;
-            while (equal[rec[nrec-1]]!=-1) { rec[nrec] = lstMember[target][window[headName]]; window[headName]++; nrec++; finishSize++; }
+            rec[nrec] = lstMember[target][window[headName]];
+            window[headName]++;
+            nrec++;
+            finishSize++;
+
+            while (equal[rec[nrec - 1]] !== -1) {
+                rec[nrec] = lstMember[target][window[headName]];
+                window[headName]++;
+                nrec++;
+                finishSize++;
+            }
         }
 
         function showResult() {
-            var ranking = 1, sameRank = 1, str = "";
-            str += "<table class='resultTable'><tr><th>순위</th><th>에잇턴 노래 소트 확인하기 🩵</th></tr>";
-            for (var i=0; i<namMember.length; i++) {
-                var songName = namMember[lstMember[0][i]].split('<br>')[1];
-                str += "<tr><td>" + ranking + "</td><td>" + songName + "</td></tr>";
-                if (i<namMember.length-1) { if (equal[lstMember[0][i]]==lstMember[0][i+1]) { sameRank++; } else { ranking += sameRank; sameRank = 1; } }
+            var ranking = 1;
+            var sameRank = 1;
+            var str = "";
+
+            str +=
+                "<table class='resultTable'>" +
+                "<tr>" +
+                "<th>순위</th>" +
+                "<th>에잇턴 노래 소트 확인하기 🩶</th>" +
+                "</tr>";
+
+            for (var i = 0; i < namMember.length; i++) {
+                var songName =
+                    namMember[lstMember[0][i]].split('<br>')[1];
+
+                str +=
+                    "<tr>" +
+                    "<td>" + ranking + "</td>" +
+                    "<td>" + songName + "</td>" +
+                    "</tr>";
+
+                if (i < namMember.length - 1) {
+                    if (
+                        equal[lstMember[0][i]] ===
+                        lstMember[0][i + 1]
+                    ) {
+                        sameRank++;
+                    } else {
+                        ranking += sameRank;
+                        sameRank = 1;
+                    }
+                }
             }
+
             str += "</table>";
+
             document.getElementById("resultField").innerHTML = str;
         }
 
         function showImage() {
-            var progress = Math.floor(finishSize*100/totalSize);
-            document.getElementById("battleNumber").innerHTML = "Battle No." + numQuestion + " (" + progress + "%)";
-            document.getElementById("leftField").innerHTML = namMember[lstMember[cmp1][head1]];
-            document.getElementById("rightField").innerHTML = namMember[lstMember[cmp2][head2]];
+            var progress = Math.floor(
+                finishSize * 100 / totalSize
+            );
+
+            document.getElementById("battleNumber").innerHTML =
+                "Battle No." + numQuestion + " (" + progress + "%)";
+
+            document.getElementById("leftField").innerHTML =
+                namMember[lstMember[cmp1][head1]];
+
+            document.getElementById("rightField").innerHTML =
+                namMember[lstMember[cmp2][head2]];
+
             numQuestion++;
         }
     </script>
 </head>
+
 <body onload="initList();">
     <h2>에잇턴(8TURN) 노래 소트</h2>
-    <p>더 취향인 곡을 골라 주세요 ! 🩵</p>
-    <div id="battleNumber">로딩 중...</div>
+
+    <p>더 취향인 곡을 골라 주세요! 🩶</p>
+
+    <div id="battleNumber">
+        로딩 중...
+    </div>
+
     <table id="mainTable" align="center">
         <tr>
-            <td id="leftField" rowspan="2" onClick="if(finishFlag==0)sortList(-1);"></td>
-            <td class="middleField" onClick="if(finishFlag==0)sortList(0);">둘 다 좋다</td>
-            <td id="rightField" rowspan="2" onClick="if(finishFlag==0)sortList(1);"></td>
+            <td
+                id="leftField"
+                rowspan="2"
+                onclick="if (finishFlag === 0) sortList(-1);"
+            ></td>
+
+            <td
+                class="middleField"
+                onclick="if (finishFlag === 0) sortList(0);"
+            >
+                둘 다 좋다
+            </td>
+
+            <td
+                id="rightField"
+                rowspan="2"
+                onclick="if (finishFlag === 0) sortList(1);"
+            ></td>
         </tr>
-        <tr><td class="middleField" onClick="if(finishFlag==0)sortList(0);">모르겠다</td></tr>
+
+        <tr>
+            <td
+                class="middleField"
+                onclick="if (finishFlag === 0) sortList(0);"
+            >
+                모르겠다
+            </td>
+        </tr>
     </table>
+
     <div id="resultField"></div>
-    <p style="font-size: 10px; color: #aaa; margin-top: 30px;">@b1uumi</p>
+
+    <p
+        style="
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 30px;
+        "
+    >
+        @b1uumi
+    </p>
 </body>
 </html>
